@@ -1,0 +1,493 @@
+﻿<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Анна Козловская | Финансовый директор</title>
+    <style>
+        /* ---------- RESET & GLOBAL ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f4f8;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.5;
+            color: #1a2c3e;
+            padding: 32px 20px;
+        }
+
+        /* Контейнер для почтовой совместимости (максимальная ширина, центрирование) */
+        .email-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        /* внутренний отступ для всего контента, но с учетом адаптива */
+        .content-wrap {
+            padding: 2rem 2rem 2.5rem;
+        }
+
+        /* ---------- ГРАДИЕНТНЫЙ ЗАГОЛОВОК (эффект прозрачности текста) ---------- */
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+        .gradient-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0B2F4E, #1D7A9C, #0F4C5F);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .subhead {
+            font-size: 1.2rem;
+            color: #4a627a;
+            border-bottom: 2px solid rgba(29, 122, 156, 0.2);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.2rem;
+            background: #F8FAFE;
+            padding: 1rem 1.8rem;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            color: #2c3e4e;
+        }
+        .contact-info span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ---------- СЕТКА ОБЩАЯ ---------- */
+        .two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .main-col {
+            flex: 2;
+            min-width: 240px;
+        }
+        .side-col {
+            flex: 1.2;
+            min-width: 240px;
+        }
+
+        /* Блоки и карточки */
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin: 1.8rem 0 1.2rem 0;
+            padding-left: 0.75rem;
+            border-left: 5px solid #1D7A9C;
+            color: #0B2F4E;
+        }
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        /* Карточка опыта работы (кейс-блоки) */
+        .exp-card {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+            padding: 1.3rem 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.25s ease-in-out;
+            border: 1px solid #e9edf2;
+        }
+        .exp-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+            border-color: #cbdde9;
+        }
+        .exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+        .company {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0F4C5F;
+        }
+        .period {
+            font-size: 0.85rem;
+            background: #EFF3F8;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            color: #2c5a6e;
+        }
+        .role {
+            font-weight: 600;
+            color: #1D7A9C;
+            margin: 0.4rem 0 0.8rem 0;
+            font-size: 1.05rem;
+        }
+        .achievements {
+            background: #F5F9FF;
+            padding: 0.8rem 1rem;
+            border-radius: 18px;
+            margin: 1rem 0 0.5rem;
+            font-size: 0.9rem;
+            border-left: 3px solid #1D7A9C;
+        }
+        .achievements strong {
+            color: #0B2F4E;
+        }
+        .task-list {
+            padding-left: 1.2rem;
+            margin-top: 0.5rem;
+        }
+        .task-list li {
+            margin: 0.3rem 0;
+            font-size: 0.9rem;
+        }
+
+        /* КАРТОЧКИ НАВЫКОВ С АНИМАЦИЕЙ */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .skill-card {
+            background: linear-gradient(145deg, #ffffff, #f8fafd);
+            border-radius: 20px;
+            padding: 0.9rem 0.5rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1f5e7a;
+            border: 1px solid #e2edf2;
+            transition: all 0.2s ease;
+            cursor: default;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .skill-card:hover {
+            transform: scale(1.02);
+            background: #ffffff;
+            border-color: #1D7A9C;
+            box-shadow: 0 10px 18px -8px rgba(29,122,156,0.2);
+            color: #0B2F4E;
+        }
+
+        /* ТЕГИ / ИНСТРУМЕНТЫ (сетка инструментов) */
+        .tools-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 0.5rem;
+        }
+        .tag {
+            background: #EFF3F8;
+            padding: 0.35rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #2c5a6e;
+            transition: all 0.2s;
+        }
+        .tag:hover {
+            background: #1D7A9C;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Выделенные блоки кейсов (в виде акцентных элементов) */
+        .highlight-case {
+            background: linear-gradient(105deg, #F0F7FC 0%, #FFFFFF 100%);
+            border-radius: 20px;
+            padding: 1rem 1.4rem;
+            margin: 1rem 0;
+            border-left: 8px solid #1D7A9C;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        /* Профиль и личная информация */
+        .profile-card {
+            background: #F9FCFE;
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid #E2EDF2;
+        }
+        .info-row {
+            margin: 0.8rem 0;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивный дизайн */
+        @media (max-width: 780px) {
+            .content-wrap {
+                padding: 1.2rem;
+            }
+            .gradient-title {
+                font-size: 2.2rem;
+            }
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                border-radius: 28px;
+                gap: 0.6rem;
+            }
+            .section-title {
+                font-size: 1.4rem;
+            }
+            .company {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .exp-header {
+                flex-direction: column;
+                gap: 5px;
+            }
+            .skills-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+        }
+
+        /* дополнительная стилизация для почты — инлайн-совместимые блоки */
+        hr {
+            margin: 1rem 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #e2e8f0, transparent);
+        }
+        .badge {
+            background: #E9F1F6;
+            border-radius: 50px;
+            padding: 0.1rem 0.6rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #8ba0ae;
+            border-top: 1px solid #e9edf2;
+            padding-top: 1.5rem;
+        }
+        a {
+            color: #1D7A9C;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="email-container">
+    <div class="content-wrap">
+        
+        <!-- ГРАДИЕНТНЫЙ ЗАГОЛОВОК + контакты -->
+        <div class="hero">
+            <h1 class="gradient-title">Анна Козловская</h1>
+            <div class="subhead">Финансовый директор | 15+ лет в финансах, холдингах, производстве и логистике</div>
+            <div class="contact-info">
+                <span>📞 +7 (916) 681-2496</span>
+                <span>✉️ kozlovskayag@gmail.com</span>
+                <span>📍 Москва, м. Домодедовская</span>
+                <span>💼 Готова к командировкам</span>
+            </div>
+        </div>
+
+        <div class="two-columns">
+            <!-- ОСНОВНАЯ КОЛОНКА: опыт, кейсы, достижения -->
+            <div class="main-col">
+                <!-- Желаемая должность / кратко -->
+                <div class="highlight-case">
+                    <strong style="font-size: 1.1rem;">🎯 Желаемая позиция:</strong> Финансовый директор (CFO) / Руководитель финансового блока<br>
+                    <span style="font-size:0.9rem;">Специализации: торговля, услуги, производство, логистика, FMCG, НКО. Полная занятость, гибрид/офис.</span>
+                </div>
+
+                <!-- Опыт работы (основные карточки, включая кейсы) -->
+                <div class="section-title">🏢 Ключевой опыт & достижения</div>
+
+                <!-- РУДЕЗ -->
+                <div class="exp-card">
+                    <div class="exp-header"><span class="company">ООО "Рудез" (химическое производство)</span><span class="period">Дек 2024 — наст. время</span></div>
+                    <div class="role">Финансовый директор (консультант) — плательщик НПД</div>
+                    <ul class="task-list">
+                        <li>Аудит бухгалтерского учета в 1С:КА, анализ ДДС, разработка и внедрение справочника ДДС за 3 месяца.</li>
+                        <li>Финансовый анализ группы, выявление ошибок, восстановление учета без сплошного аудита → экономия ≈ 1 млн руб.</li>
+                        <li>Внедрение платежного календаря, обучение топ-менеджеров, настройка ЦФО, бюджетирование в 1С:КА.</li>
+                    </ul>
+                    <div class="achievements"><strong>🏆 Кейс:</strong> За 3 месяца провела полную реорганизацию статей ДДС, унифицировала учет в группе, что позволило повысить точность cash flow на 40%.</div>
+                </div>
+
+                <!-- Благотворительное учреждение "Дом с маяком" (БЧУ) -->
+                <div class="exp-card">
+                    <div class="exp-header"><span class="company">БЧУ "Ресурсный центр Дом с маяком" (НКО)</span><span class="period">Авг 2025 — Окт 2025</span></div>
+                    <div class="role">Финансовый директор (CFO)</div>
+                    <ul class="task-list">
+                        <li>Постановка бухгалтерского и налогового учета с «0», разработка учетной политики.</li>
+                        <li>Восстановила учет за 5 месяцев всего за 2 месяца, управляла командой 4+ чел.</li>
+                        <li>Внедрение CRM (Pyrus), ERP (1С:БП, 1С:УТ), регламентация бизнес-процессов, кросс-функциональное взаимодействие.</li>
+                    </ul>
+                    <div class="achievements"><strong>✨ Кейс:</strong> Создала финансовую стратегию НКО с нуля, настроила контроль за благополучателями и инвентаризацией оборудования, обеспечив прозрачность отчетности.</div>
+                </div>
+
+                <!-- Благотворительный фонд "Дом с маяком" (3 года) -->
+                <div class="exp-card">
+                    <div class="exp-header"><span class="company">БФ "Дом с маяком" (НКО, фандрайзинг)</span><span class="period">Ноя 2022 — Окт 2025</span></div>
+                    <div class="role">Финансовый директор / Исполнительный директор</div>
+                    <ul class="task-list">
+                        <li>Операционное управление фондом: 14+ чел в подчинении (бухгалтерия, аналитика, IT).</li>
+                        <li>Разработала учетную политику, восстановила бухучет за 2 месяца, внедрила CRM (Pyrus) за 3 мес и ERP (1С:НКО) за 5 мес → сокращение штата на 3 человека (экономия 300 тыс. руб.).</li>
+                        <li>Управление свободными ДС принесло до 12% доп. дохода от размещения в банковские продукты в 2024 г.</li>
+                    </ul>
+                    <div class="achievements"><strong>🏅 Достижение:</strong> Успешное прохождение ежегодных аудитов (2024,2025) без замечаний, привлечение грантов и эффективное бюджетирование.</div>
+                </div>
+
+                <!-- ГК Горчаков (ключевой холдинг, 9 лет) -->
+                <div class="exp-card">
+                    <div class="exp-header"><span class="company">АО "ГК Горчаков" (торговля, логистика, производство)</span><span class="period">Ноя 2011 — Авг 2021</span></div>
+                    <div class="role">Финансовый директор (стратегическое планирование, оптимизация)</div>
+                    <ul class="task-list">
+                        <li>Управление финансовым блоком холдинга (5 ЮЛ, 200+ сотр., оборот до 1 млрд руб.).</li>
+                        <li>Внедрение ERP "1С: БИТ.Финанс" → БДДС и платежный календарь онлайн, сокращение штата финблока на 2 чел (экономия 260 тыс. руб.).</li>
+                        <li>Оптимизация затрат в кризис: падение выручки всего 7-9% при отраслевом спаде 15%, привлечение беспроцентных кредитов, сохранение 95% штата.</li>
+                    </ul>
+                    <div class="achievements"><strong>📈 Бизнес-кейс:</strong> Добилась условий по кредиту на покупку офиса 46 млн руб. под 13% (рыночные 20-25%), увеличила валовую маржу на 2-2.5% за счет системы подбора подрядчиков.</div>
+                </div>
+
+                <!-- Краткий блок: МТС и др. опыт -->
+                <div class="exp-card">
+                    <div class="exp-header"><span class="company">МТС (телекоммуникации)</span><span class="period">Сен 2002 — Июн 2007</span></div>
+                    <div class="role">Руководитель группы финансового департамента (учет ОС и ТМЦ)</div>
+                    <ul class="task-list">
+                        <li>Управление командой 16 чел, внедрение Oracle (замена SUN account), разработка методики управленческого учета по статьям затрат.</li>
+                        <li>Успешное прохождение 5 ежегодных аудитов Ernst & Young по стандартам SOX (Sarbanes-Oxley).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ПРАВАЯ КОЛОНКА: Навыки, Инструменты, Образование, Обо мне -->
+            <div class="side-col">
+                <!-- Карточка навыков с анимацией -->
+                <div class="profile-card">
+                    <div style="font-size:1.3rem; font-weight:700; margin-bottom:1rem;">⚡ Ключевые компетенции</div>
+                    <div class="skills-grid">
+                        <div class="skill-card">Финансовая стратегия</div>
+                        <div class="skill-card">Бюджетирование (БДДС/БДР)</div>
+                        <div class="skill-card">Управленческий учет</div>
+                        <div class="skill-card">Налоговое планирование</div>
+                        <div class="skill-card">Казначейство & CF</div>
+                        <div class="skill-card">Инвестиционный анализ (IRR/NPV)</div>
+                        <div class="skill-card">Оптимизация затрат</div>
+                        <div class="skill-card">Управление рисками</div>
+                        <div class="skill-card">Командный лидер (10+ чел)</div>
+                        <div class="skill-card">Внедрение ERP/CRM</div>
+                    </div>
+                </div>
+
+                <!-- СЕТКА ИНСТРУМЕНТОВ (теги) -->
+                <div class="profile-card">
+                    <div style="font-size:1.2rem; font-weight:700; margin-bottom:0.8rem;">🛠 Технологии & инструменты</div>
+                    <div class="tools-tags">
+                        <span class="tag">1С:Предприятие 8</span>
+                        <span class="tag">1С:КА / УТ / ЗУП</span>
+                        <span class="tag">1С:БИТ.Финанс</span>
+                        <span class="tag">1С:НКО</span>
+                        <span class="tag">Oracle / SUN</span>
+                        <span class="tag">Power BI</span>
+                        <span class="tag">Pyrus / Bitrix24</span>
+                        <span class="tag">Excel (продвинутый)</span>
+                        <span class="tag">Sarbanes-Oxley (SOX)</span>
+                        <span class="tag">Управленческая отчетность</span>
+                    </div>
+                </div>
+
+                <!-- Образование и сертификаты -->
+                <div class="profile-card">
+                    <div style="font-size:1.2rem; font-weight:700; margin-bottom:0.8rem;">🎓 Образование</div>
+                    <div><strong>МИФИ (ГУ)</strong> — Бухгалтерский учет, анализ и аудит, 2007</div>
+                    <div style="margin-top:8px;"><strong>МАДИ (ГТУ)</strong> — Инженер-строитель, 1994</div>
+                    <hr>
+                    <div><strong>Повышение квалификации:</strong></div>
+                    <div class="tag" style="display:inline-block; margin:4px 4px 0 0;">Высшая школа финдиректора (2024)</div>
+                    <div class="tag" style="display:inline-block; margin:4px 4px 0 0;">MBA Intensive: Управление и финансы</div>
+                    <div class="tag" style="display:inline-block; margin:4px 4px 0 0;">ДипИФР (Рус) – Эрнст энд Янг</div>
+                    <div class="tag" style="display:inline-block; margin:4px 4px 0 0;">Программирование в 1С (2025)</div>
+                </div>
+
+                <!-- Дополнительные навыки и языки -->
+                <div class="profile-card">
+                    <div style="font-size:1.2rem; font-weight:700; margin-bottom:0.6rem;">🌐 Языки</div>
+                    <div>Русский — родной &nbsp;|&nbsp; Английский — A1 (начальный)</div>
+                    <div style="margin-top:1rem;"><strong>🚗 Водительское удостоверение:</strong> категория B</div>
+                </div>
+
+                <!-- О себе / лидерские качества -->
+                <div class="profile-card">
+                    <div style="font-size:1.2rem; font-weight:700; margin-bottom:0.6rem;">📌 О себе</div>
+                    <p style="font-size:0.9rem; line-height:1.45;">20+ лет в управлении финансами в федеральных холдингах (хим. производство, логистика, опт/розница, FMCG, строительство, сотовая связь, НКО).<br><br>
+                    ✔ Быстро анализирую большие данные, внедряю ERP/CRM, выстраиваю финансовые стратегии.<br>
+                    ✔ Легко адаптируюсь, эффективно работаю в многозадачности. Дипломатична, настойчива в достижении целей.<br>
+                    ✔ Ориентирована на профессиональное развитие и прозрачность бизнес-процессов.</p>
+                </div>
+
+                <!-- Короткий блок достижений: цифры -->
+                <div class="highlight-case" style="background:#EAF4F9;">
+                    <strong>🏆 Избранные достижения за карьеру:</strong><br>
+                    ➜ Сокращение финансового блока на 2-3 человека за счет автоматизации (экономия ФОТ до 560 тыс. руб./мес).<br>
+                    ➜ Увеличение валовой маржи на 2,5% через систему подбора подрядчиков.<br>
+                    ➜ Восстановление бухгалтерского учета сложных групп за 2-3 месяца вместо 6-ти.<br>
+                    ➜ Прохождение аудитов E&Y, без критических ошибок 5+ лет подряд.
+                </div>
+            </div>
+        </div>
+
+        <!-- Дополнительный блок: ещё выделенные кейсы -->
+        <div class="section-title">📊 Примеры проектов & финансовая эффективность</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 1.2rem; margin-bottom: 1rem;">
+            <div style="flex:1; background:#F8FBFE; border-radius: 20px; padding: 1.2rem;">
+                <strong>🔹 Внедрение ERP 1С:БИТ.Финанс в холдинге</strong><br>
+                Автоматизация управленческого учета 5 компаний, переход из Excel → online-отчетность, сокращение времени закрытия месяца на 35%.
+            </div>
+            <div style="flex:1; background:#F8FBFE; border-radius: 20px; padding: 1.2rem;">
+                <strong>🔹 Кризис-менеджмент 2020</strong><br>
+                Привлечение беспроцентных кредитов, оптимизация затрат на 12%, сохранение 95% штата и падение выручки всего на 7% (рынок -15%).
+            </div>
+            <div style="flex:1; background:#F8FBFE; border-radius: 20px; padding: 1.2rem;">
+                <strong>🔹 НКО: CRM + ERP за 5 месяцев</strong><br>
+                Сокращение штата на 3 сотрудника, экономия 300 тыс. руб./мес, прозрачность учета благополучателей.
+            </div>
+        </div>
+
+        <footer>
+            Анна Козловская — Финансовый директор | 23 года опыта | Готова к новым вызовам | Контакты: +7 (916) 681-2496 • kozlovskayag@gmail.com
+        </footer>
+    </div>
+</div>
+</body>
+</html>
